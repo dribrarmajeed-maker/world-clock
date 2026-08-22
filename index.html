@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>World Clock — Digital Time Zones</title>
+  <meta name="description" content="World Clock: live digital clocks for multiple IANA time zones. 12/24 toggle, add/remove zones, persistent in localStorage." />
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body>
+  <div class="app" role="application" aria-label="World Clocks">
+    <header class="site-header">
+      <div class="title">
+        <h1>World Clock</h1>
+        <p class="subtitle">Live digital clocks for multiple time zones • Add, remove, and persist your list</p>
+      </div>
+
+      <div class="controls">
+        <label class="sr-only" for="tzSelect">Choose time zone</label>
+        <select id="tzSelect" aria-label="Choose a time zone"></select>
+        <input id="tzInput" type="text" placeholder="Or enter IANA zone (e.g. Europe/London)" aria-label="Enter time zone name">
+        <button id="addBtn" class="btn">Add</button>
+        <button id="clearBtn" class="btn ghost" title="Remove all zones">Clear</button>
+
+        <label class="format">
+          <input id="formatToggle" type="checkbox"> <span class="small">24h</span>
+        </label>
+      </div>
+    </header>
+
+    <main>
+      <section id="grid" class="grid" aria-live="polite"></section>
+      <div id="empty" class="empty">No zones added yet. Use the controls above to add time zones.</div>
+    </main>
+
+    <footer class="footer">
+      <small>Default zones: Local, UTC, Europe/London, America/New_York, Asia/Kolkata, Australia/Sydney. Your selection is saved to localStorage.</small>
+    </footer>
+  </div>
+
+  <script src="/assets/js/app.js" defer></script>
+</body>
+</html>
